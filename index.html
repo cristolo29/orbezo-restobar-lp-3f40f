@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="es" style="--amber: oklch(66% 0.17 72); --amber-deep: oklch(52% 0.18 68); font-size: 16px;">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Orbezo's Restobar — Tradición austro-alemana, sabor oxapampino. Cerveza artesanal Schaus Bier. Av. San Martín 622, Oxapampa, Perú.">
+  <title>Orbezo's Restobar — Oxapampa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ── TOKENS ─────────────────────────────────────────── */
+    :root {
+      --parchment:   #ece3d0;
+      --cream:       #faf7f2;
+      --dark:        #1e1a16;
+      --dark-mid:    #332c24;
+      --green:       #1a2e1c;
+      --amber:       #c9862a;
+      --amber-deep:  #9a6218;
+      --border:      #c4b89a;
+
+      --font-display: 'UnifrakturMaguntia', serif;
+      --font-head:    'Playfair Display', Georgia, serif;
+      --font-body:    'Lato', sans-serif;
+
+      /* oklch overrides for modern browsers */
+      @supports (color: oklch(0% 0 0)) {
+        --parchment:   oklch(93% 0.025 78);
+        --cream:       oklch(97% 0.012 82);
+        --dark:        oklch(16% 0.04 50);
+        --dark-mid:    oklch(24% 0.05 52);
+        --green:       oklch(30% 0.09 148);
+        --amber:       oklch(66% 0.17 72);
+        --amber-deep:  oklch(52% 0.18 68);
+        --border:      oklch(75% 0.04 72);
+      }
+    }
+
+    /* ── RESET ──────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html {
+      scroll-behavior: smooth;
+      /* Fix anchor scroll behind fixed nav */
+      scroll-padding-top: 70px;
+    }
+    body {
+      font-family: var(--font-body);
+      background: var(--parchment);
+      color: var(--dark);
+      overflow-x: hidden;
+    }
+
+    /* ── FOCUS VISIBLE ──────────────────────────────────── */
+    :focus-visible {
+      outline: 2px solid var(--amber);
+      outline-offset: 3px;
+    }
+
+    /* ── NAV ────────────────────────────────────────────── */
+    #main-nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 3rem;
+      height: 70px;
+      background: #14100c;
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--amber);
+      transition: background 0.3s;
+    }
+    @supports (-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px)) {
+      #main-nav { background: rgba(20, 16, 12, 0.93); }
+    }
+    #main-nav.scrolled { background: #14100c; }
+    .nav-logo {
+      display: flex; align-items: center; gap: 0.8rem;
+      text-decoration: none;
+    }
+    .nav-logo img { height: 46px; border-radius: 2px; }
+    .nav-brand {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      color: var(--amber);
+      letter-spacing: 0.02em;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: var(--cream);
+      text-decoration: none;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 700;
+      transition: color 0.2s;
+      position: relative;
+      padding-bottom: 2px;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute; bottom: -2px; left: 0; right: 0;
+      height: 2px; background: var(--amber);
+      transform: scaleX(0);
+      transition: transform 0.2s ease;
+    }
+    .nav-links a:hover,
+    .nav-links a.active { color: var(--amber); }
+    .nav-links a.active::after,
+    .nav-links a:hover::after { transform: scaleX(1); }
+
+    /* ── HAMBURGER ──────────────────────────────────────── */
+    .nav-burger {
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 26px; height: 18px;
+      background: none; border: none;
+      cursor: pointer; padding: 0;
+    }
+    .nav-burger span {
+      display: block; height: 2px;
+      background: var(--cream);
+      border-radius: 2px;
+      transition: transform 0.3s ease, opacity 0.3s ease, background 0.2s;
+    }
+    .nav-burger:hover span { background: var(--amber); }
+    .nav-burger[aria-expanded="true"] span:nth-child(1) {
+      transform: translateY(8px) rotate(45deg);
+    }
+    .nav-burger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+    .nav-burger[aria-expanded="true"] span:nth-child(3) {
+      transform: translateY(-8px) rotate(-45deg);
+    }
+
+    /* ── MOBILE MENU ────────────────────────────────────── */
+    .mobile-menu {
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 70px; left: 0; right: 0;
+      background: #14100c;
+      border-bottom: 2px solid var(--amber);
+      z-index: 99;
+      padding: 1.5rem 2rem;
+      gap: 0;
+      /* visibility approach: compatible con todos los móviles */
+      visibility: hidden;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(-8px);
+      transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0.25s;
+    }
+    .mobile-menu.open {
+      visibility: visible;
+      pointer-events: auto;
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0s;
+    }
+    .mobile-menu a {
+      color: var(--cream);
+      text-decoration: none;
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      font-weight: 700;
+      padding: 0.9rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      transition: color 0.2s;
+    }
+    .mobile-menu a:last-child { border-bottom: none; }
+    .mobile-menu a:hover { color: var(--amber); }
+
+    /* ── HERO ───────────────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+      padding: 120px 2rem 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    #hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-color: var(--dark);
+      background-image:
+        repeating-linear-gradient(91deg, transparent 0, transparent 22px, rgba(180,140,80,0.08) 22px, rgba(180,140,80,0.08) 24px),
+        repeating-linear-gradient(89deg, transparent 0, transparent 80px, rgba(180,140,80,0.05) 80px, rgba(180,140,80,0.05) 84px);
+      z-index: 0;
+    }
+    #hero::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at center, transparent 30%, rgba(10,8,6,0.7) 100%);
+      z-index: 1;
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      display: flex; flex-direction: column; align-items: center; gap: 2.4rem;
+    }
+    .hero-ornament {
+      display: flex; align-items: center; gap: 1rem;
+      color: var(--amber);
+      font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase;
+      font-family: var(--font-body); font-weight: 700;
+    }
+    .hero-ornament::before, .hero-ornament::after {
+      content: '';
+      display: block;
+      width: 60px; height: 1px;
+      background: var(--amber);
+    }
+    .hero-logo {
+      width: 200px;
+      object-fit: scale-down;
+      filter: drop-shadow(0 0 30px rgba(201, 134, 42, 0.4));
+      animation: logo-fade 1.2s ease both;
+    }
+    @keyframes logo-fade {
+      from { opacity: 0; transform: translateY(20px) scale(0.95); }
+      to   { opacity: 1; transform: none; }
+    }
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      color: var(--cream);
+      line-height: 1.1;
+      padding-bottom: 0.6rem;
+      text-shadow: 0 4px 24px rgba(0,0,0,0.6);
+      animation: hero-up 1s 0.2s ease both;
+    }
+    .hero-title span { color: var(--amber); }
+    .hero-sub {
+      font-family: var(--font-head);
+      font-style: italic;
+      font-size: clamp(1rem, 2.5vw, 1.35rem);
+      color: rgba(250, 247, 242, 0.85);
+      max-width: 520px;
+      line-height: 1.7;
+      animation: hero-up 1s 0.35s ease both;
+    }
+    @keyframes hero-up {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: none; }
+    }
+    .hero-cta {
+      display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
+      animation: hero-up 1s 0.5s ease both;
+    }
+    .btn-primary {
+      background: var(--amber);
+      color: var(--dark);
+      padding: 0.85rem 2.2rem;
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: none; cursor: pointer;
+      display: inline-block;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+    }
+    .btn-primary:hover {
+      background: var(--amber-deep);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(201, 134, 42, 0.3);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--cream);
+      padding: 0.85rem 2.2rem;
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 1.5px solid rgba(250, 247, 242, 0.5);
+      cursor: pointer;
+      display: inline-block;
+      transition: border-color 0.2s, color 0.2s, transform 0.15s;
+      clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+    }
+    .btn-outline:hover { border-color: var(--amber); color: var(--amber); transform: translateY(-2px); }
+
+    /* ── SCROLL DOWN HINT ────────────────────────────────── */
+    .scroll-hint {
+      position: absolute;
+      bottom: 2.5rem; left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex; flex-direction: column; align-items: center; gap: 0.4rem;
+      color: rgba(201, 134, 42, 0.7);
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-weight: 700;
+      animation: hero-up 1s 0.8s ease both;
+    }
+    .scroll-hint svg {
+      animation: bounce 1.8s ease infinite;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(6px); }
+    }
+
+    /* ── SECTION BASE ───────────────────────────────────── */
+    section { padding: 90px 2rem; }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .section-tag {
+      font-family: var(--font-body);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--amber-deep);
+      margin-bottom: 0.6rem;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      color: var(--dark);
+      line-height: 1.05;
+      margin-bottom: 1.2rem;
+    }
+    .divider {
+      width: 60px; height: 3px;
+      background: var(--amber);
+      margin-bottom: 2rem;
+    }
+
+    /* ── HISTORIA ───────────────────────────────────────── */
+    #historia { background: var(--cream); }
+    .historia-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+    .historia-text p {
+      font-size: 1.05rem;
+      line-height: 1.85;
+      color: var(--dark-mid);
+      margin-bottom: 1.2rem;
+    }
+    .historia-text p strong { color: var(--dark); }
+    .historia-img { position: relative; }
+    .historia-img .logo-big {
+      width: 100%;
+      max-width: 380px;
+      display: block;
+      margin: 0 auto;
+      filter: drop-shadow(0 8px 32px rgba(0,0,0,0.15));
+    }
+    .historia-frame {
+      position: absolute; inset: -16px;
+      border: 2px solid var(--border);
+      pointer-events: none;
+    }
+    .historia-frame::before {
+      content: '';
+      position: absolute; inset: 6px;
+      border: 1px solid var(--border);
+    }
+    .quote-block {
+      border-left: 3px solid var(--amber);
+      padding: 1rem 1.5rem;
+      margin: 1.5rem 0;
+      background: rgba(236, 227, 208, 0.5);
+    }
+    .quote-block p {
+      font-family: var(--font-head);
+      font-style: italic;
+      font-size: 1.1rem !important;
+      color: var(--dark) !important;
+      line-height: 1.7;
+    }
+
+    /* ── AMBIENTE ───────────────────────────────────────── */
+    #ambiente { background: var(--parchment); }
+    .ambiente-header { text-align: center; margin-bottom: 3rem; }
+    .ambiente-header .divider { margin: 0 auto; }
+    .ambiente-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem;
+    }
+    .ambiente-card {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 3/4;
+      background: var(--dark-mid);
+      cursor: pointer;
+    }
+    .ambiente-card:first-child {
+      grid-row: span 2;
+      aspect-ratio: unset;
+    }
+    .ambiente-card img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+    .ambiente-card:hover img { transform: scale(1.04); }
+    .ph {
+      width: 100%; height: 100%; min-height: 180px;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 0.6rem;
+      background: repeating-linear-gradient(
+        45deg,
+        #1e1a16 0px, #1e1a16 8px,
+        #26211a 8px, #26211a 16px
+      );
+    }
+    .ph-label {
+      font-family: monospace;
+      font-size: 0.72rem;
+      color: rgba(201, 134, 42, 0.7);
+      text-align: center;
+      padding: 0.4rem 0.8rem;
+      border: 1px dashed rgba(201, 134, 42, 0.3);
+      line-height: 1.5;
+    }
+    .ambiente-card:hover .ph { opacity: 0.85; }
+
+    /* ── BEER ───────────────────────────────────────────── */
+    #beer { background: var(--dark); position: relative; overflow: hidden; }
+    #beer::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        repeating-linear-gradient(91deg, transparent 0, transparent 30px, rgba(180,140,80,0.06) 30px, rgba(180,140,80,0.06) 32px);
+    }
+    .beer-inner { position: relative; z-index: 1; }
+    .beer-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+    .beer-text .section-title { color: var(--cream); }
+    .beer-text .section-tag { color: var(--amber); }
+    .beer-text .divider { background: var(--amber); }
+    .beer-text p {
+      color: rgba(250, 247, 242, 0.82);
+      font-size: 1.05rem;
+      line-height: 1.85;
+      margin-bottom: 1.2rem;
+    }
+    .beer-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .beer-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(201, 134, 42, 0.2);
+      padding: 1.5rem 1.2rem;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.2s, transform 0.15s, background 0.2s, box-shadow 0.2s;
+    }
+    .beer-card:hover {
+      border-color: var(--amber);
+      transform: translateY(-3px);
+      background: rgba(201, 134, 42, 0.06);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+    }
+    .beer-card .icon {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+    .beer-card h4 {
+      font-family: var(--font-head);
+      color: var(--amber);
+      font-size: 1rem;
+      margin-bottom: 0.4rem;
+    }
+    .beer-card p {
+      font-size: 0.8rem !important;
+      color: rgba(250, 247, 242, 0.55) !important;
+      margin-bottom: 0 !important;
+      line-height: 1.5 !important;
+    }
+
+    /* ── MENU HIGHLIGHTS ────────────────────────────────── */
+    #menu { background: var(--green); }
+    #menu .section-title { color: var(--cream); }
+    #menu .section-tag { color: var(--amber); }
+    #menu .divider { background: var(--amber); }
+    .menu-header { text-align: center; margin-bottom: 3rem; }
+    .menu-header .divider { margin: 0 auto; }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.2rem;
+    }
+    .menu-item {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 1.8rem 1.2rem;
+      text-align: center;
+      transition: border-color 0.2s, transform 0.15s, background 0.2s;
+      cursor: pointer;
+    }
+    .menu-item:hover {
+      border-color: var(--amber);
+      transform: translateY(-4px);
+      background: rgba(255,255,255,0.07);
+    }
+    .menu-item .icon-ph {
+      width: 64px; height: 64px;
+      background: rgba(255,255,255,0.06);
+      border: 1px dashed rgba(255,255,255,0.15);
+      margin: 0 auto 1rem;
+      display: flex; align-items: center; justify-content: center;
+      font-family: monospace; font-size: 0.55rem;
+      color: rgba(255,255,255,0.3);
+      text-align: center;
+      line-height: 1.3;
+    }
+    .menu-item h4 {
+      font-family: var(--font-head);
+      color: var(--cream);
+      font-size: 0.95rem;
+      margin-bottom: 0.3rem;
+    }
+    .menu-item p {
+      font-size: 0.78rem;
+      color: rgba(250, 247, 242, 0.55);
+      line-height: 1.5;
+    }
+
+    /* ── VISÍTANOS ──────────────────────────────────────── */
+    #visita { background: var(--cream); }
+    .visita-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    .info-block { margin-bottom: 2rem; }
+    .info-block h3 {
+      font-family: var(--font-head);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--amber-deep);
+      margin-bottom: 0.5rem;
+    }
+    .info-block p {
+      font-size: 1rem;
+      color: var(--dark-mid);
+      line-height: 1.7;
+    }
+    .map-box {
+      background: rgba(196, 184, 154, 0.3);
+      border: 2px solid var(--border);
+      overflow: hidden;
+      aspect-ratio: 1;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 1rem;
+      cursor: pointer;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      text-decoration: none;
+    }
+    .map-box:hover {
+      border-color: var(--amber-deep);
+      box-shadow: 0 8px 32px rgba(154, 98, 24, 0.15);
+    }
+    .map-box span {
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--dark-mid);
+    }
+    .map-box small {
+      font-size: 0.72rem;
+      color: rgba(154, 98, 24, 0.8);
+      font-family: monospace;
+    }
+
+    /* ── FOOTER ─────────────────────────────────────────── */
+    footer {
+      background: var(--dark);
+      border-top: 3px solid var(--amber);
+      padding: 3.5rem 2rem 2.5rem;
+      text-align: center;
+    }
+    footer img {
+      height: 80px;
+      margin-bottom: 1.2rem;
+      border-radius: 2px;
+    }
+    footer p {
+      font-size: 0.78rem;
+      color: rgba(201, 134, 42, 0.45);
+      line-height: 1.8;
+    }
+    footer .social-row {
+      display: flex; justify-content: center; gap: 0.5rem;
+      margin: 1.2rem 0 1.5rem;
+      flex-wrap: wrap;
+    }
+    footer .social-row a {
+      color: var(--amber);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: color 0.2s, background 0.2s;
+      display: flex; align-items: center; gap: 0.4rem;
+      padding: 0.45rem 1rem;
+      border: 1px solid rgba(201, 134, 42, 0.25);
+    }
+    footer .social-row a:hover {
+      color: var(--dark);
+      background: var(--amber);
+    }
+    footer .social-row a svg {
+      width: 14px; height: 14px;
+      fill: currentColor;
+    }
+    .footer-divider {
+      width: 40px; height: 1px;
+      background: rgba(201, 134, 42, 0.25);
+      margin: 1.5rem auto;
+    }
+
+    /* ── WHATSAPP FLOAT ─────────────────────────────────── */
+    .wa-float {
+      position: fixed;
+      bottom: 2rem; right: 2rem;
+      z-index: 200;
+      background: #25d366;
+      color: #fff;
+      width: 58px; height: 58px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 20px rgba(37, 211, 102, 0.45);
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s;
+      animation: wa-pop 0.5s 1.5s ease both;
+    }
+    .wa-float:hover {
+      transform: scale(1.08) translateY(-2px);
+      box-shadow: 0 8px 28px rgba(37, 211, 102, 0.55);
+    }
+    .wa-float svg { width: 30px; height: 30px; fill: #fff; }
+    @keyframes wa-pop {
+      from { opacity: 0; transform: scale(0.6); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+    .wa-float::before {
+      content: '';
+      position: absolute; inset: 0;
+      border-radius: 50%;
+      background: #25d366;
+      animation: wa-pulse 2.5s ease-out 2s infinite;
+    }
+    @keyframes wa-pulse {
+      0%   { transform: scale(1); opacity: 0.6; }
+      100% { transform: scale(1.7); opacity: 0; }
+    }
+
+    /* ── SCROLL TO TOP ──────────────────────────────────── */
+    .scroll-top {
+      position: fixed;
+      bottom: 2rem; left: 2rem;
+      z-index: 200;
+      background: var(--amber);
+      color: var(--dark);
+      width: 44px; height: 44px;
+      border: none; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      clip-path: polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%);
+      transition: background 0.2s, transform 0.2s, opacity 0.3s;
+      opacity: 0; pointer-events: none;
+    }
+    .scroll-top.visible { opacity: 1; pointer-events: auto; }
+    .scroll-top:hover { background: var(--amber-deep); transform: translateY(-2px); }
+    .scroll-top svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.5; }
+
+    /* ── SCROLL REVEAL ──────────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ── RESPONSIVE ─────────────────────────────────────── */
+    @media (max-width: 900px) {
+      .menu-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      nav { padding: 0 1.2rem; }
+      .nav-links { display: none; }
+      .nav-burger { display: flex; }
+      .historia-grid, .beer-grid, .visita-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .historia-img { display: none; }
+      .ambiente-grid { grid-template-columns: 1fr 1fr; }
+      .ambiente-card:first-child { grid-row: span 1; }
+      .beer-cards { grid-template-columns: 1fr 1fr; }
+      section { padding: 70px 1.2rem; }
+      .visita-grid { gap: 2.5rem; }
+      .map-box { aspect-ratio: 16/9; }
+    }
+
+    @media (max-width: 500px) {
+      .menu-grid { grid-template-columns: 1fr; }
+      .beer-cards { grid-template-columns: 1fr; }
+      .ambiente-grid { grid-template-columns: 1fr; }
+      .hero-cta { flex-direction: column; align-items: center; }
+      .btn-primary, .btn-outline { width: 100%; max-width: 280px; text-align: center; }
+      .wa-float { bottom: 1.2rem; right: 1.2rem; }
+      .scroll-top { bottom: 1.2rem; left: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="main-nav" aria-label="Navegación principal">
+  <a class="nav-logo" href="#hero" aria-label="Orbezo's Restobar — Inicio">
+    <img src="uploads/441515090_122106422594301957_4966885540494813201_n.jpg" alt="">
+    <span class="nav-brand" aria-hidden="true">Orbezo's</span>
+  </a>
+  <ul class="nav-links" role="list">
+    <li><a href="#historia">Historia</a></li>
+    <li><a href="#ambiente">Ambiente</a></li>
+    <li><a href="#beer">Schaus Bier</a></li>
+    <li><a href="#menu">Menú</a></li>
+    <li><a href="#visita">Visítanos</a></li>
+  </ul>
+  <button class="nav-burger" id="burger-btn" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menú">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<nav class="mobile-menu" id="mobile-menu" aria-label="Menú móvil">
+  <a href="#historia">Historia</a>
+  <a href="#ambiente">Ambiente</a>
+  <a href="#beer">Schaus Bier</a>
+  <a href="#menu">Menú</a>
+  <a href="#visita">Visítanos</a>
+</nav>
+
+<main>
+
+<!-- HERO -->
+<section id="hero" aria-labelledby="hero-title">
+  <div class="hero-content">
+    <div class="hero-ornament" aria-hidden="true">Oxapampa · Perú · Est. Tradición</div>
+    <img class="hero-logo" src="uploads/441515090_122106422594301957_4966885540494813201_n.jpg" alt="Logotipo Orbezo's Restobar">
+    <h1 class="hero-title" id="hero-title"><span>Orbezo's</span> Restobar</h1>
+    <p class="hero-sub">
+      Tradición austro-alemana, sabor oxapampino. Un lugar donde la historia, la familia y la buena cerveza se encuentran.
+    </p>
+    <div class="hero-cta">
+      <a href="#menu" class="btn-primary">Ver Menú</a>
+      <a href="#visita" class="btn-outline">Cómo Llegar</a>
+    </div>
+  </div>
+  <div class="scroll-hint" aria-hidden="true">
+    <span>Descubrir</span>
+    <svg width="16" height="20" viewBox="0 0 16 20" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M8 1v14M2 9l6 6 6-6"/>
+    </svg>
+  </div>
+</section>
+
+<!-- HISTORIA -->
+<section id="historia" aria-labelledby="historia-title">
+  <div class="container">
+    <div class="historia-grid">
+      <div class="historia-text reveal">
+        <p class="section-tag">Nuestra Historia</p>
+        <h2 class="section-title" id="historia-title">Un legado que<br>vive en cada rincón</h2>
+        <div class="divider" aria-hidden="true"></div>
+        <blockquote class="quote-block">
+          <p>"El nombre Orbezo's rinde homenaje a Don Lucho Orbezo, un hombre recordado por su generosidad y espíritu pionero."</p>
+        </blockquote>
+        <p>A solo unos minutos de la Plaza de Armas de <strong>Oxapampa</strong>, te espera un lugar lleno de historia y buena energía. Un ambiente pensado para los buenos momentos en familia o con amigos.</p>
+        <p>Con detalles rústicos que reflejan la esencia de nuestra tierra — <strong>madera, calidez y naturaleza</strong> — Orbezo's es más que un restaurante: es una experiencia que honra las raíces austro-alemanas que forjaron esta ciudad única en la Selva Central del Perú.</p>
+        <p>Su historia sigue viva en cada rincón del restaurante, en cada plato que servimos y en cada cerveza que brindamos juntos.</p>
+      </div>
+      <div class="historia-img reveal" aria-hidden="true">
+        <div class="historia-frame"></div>
+        <img class="logo-big" src="uploads/441515090_122106422594301957_4966885540494813201_n.jpg" alt="">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AMBIENTE -->
+<section id="ambiente" aria-labelledby="ambiente-title">
+  <div class="container">
+    <div class="ambiente-header reveal">
+      <p class="section-tag">Nuestro Espacio</p>
+      <h2 class="section-title" id="ambiente-title">Ambiente Rústico &amp; Acogedor</h2>
+      <div class="divider" aria-hidden="true"></div>
+    </div>
+    <div class="ambiente-grid reveal">
+      <div class="ambiente-card">
+        <div class="ph" role="img" aria-label="Fotografía del interior principal — salón y barra">
+          <div class="ph-label" aria-hidden="true">fotografía<br>interior principal<br>salon / barra</div>
+        </div>
+      </div>
+      <div class="ambiente-card">
+        <div class="ph" role="img" aria-label="Fotografía de mesas y ambiente">
+          <div class="ph-label" aria-hidden="true">fotografía<br>mesas / ambiente</div>
+        </div>
+      </div>
+      <div class="ambiente-card">
+        <div class="ph" role="img" aria-label="Fotografía de detalles en madera">
+          <div class="ph-label" aria-hidden="true">fotografía<br>detalles en madera</div>
+        </div>
+      </div>
+      <div class="ambiente-card">
+        <div class="ph" role="img" aria-label="Fotografía de la vista exterior y fachada">
+          <div class="ph-label" aria-hidden="true">fotografía<br>vista exterior / fachada</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCHAUS BIER -->
+<section id="beer" aria-labelledby="beer-title">
+  <div class="container beer-inner">
+    <div class="beer-grid">
+      <div class="beer-text reveal">
+        <p class="section-tag">Cervecería Artesanal</p>
+        <h2 class="section-title" id="beer-title">Schaus Bier</h2>
+        <div class="divider" aria-hidden="true"></div>
+        <p>La mejor cerveza artesanal de Oxapampa, disponible en sus diferentes presentaciones. Elaborada con la tradición alemana que caracteriza a nuestra región, Schaus Bier es el maridaje perfecto para cada momento.</p>
+        <p>Desde la clásica lager hasta variedades especiales de temporada, cada sorbo cuenta la historia de una comunidad que guarda con orgullo su herencia europea en el corazón de la selva peruana.</p>
+      </div>
+      <div class="beer-cards reveal">
+        <div class="beer-card" tabindex="0">
+          <span class="icon" aria-hidden="true">🍺</span>
+          <h4>Lager Clásica</h4>
+          <p>Dorada, refrescante y equilibrada. La preferida del local.</p>
+        </div>
+        <div class="beer-card" tabindex="0">
+          <span class="icon" aria-hidden="true">🍻</span>
+          <h4>Rubia Artesanal</h4>
+          <p>Notas florales y malta suave. Receta de autor.</p>
+        </div>
+        <div class="beer-card" tabindex="0">
+          <span class="icon" aria-hidden="true">🥃</span>
+          <h4>Dunkel</h4>
+          <p>Oscura, tostada y con carácter. Para los entendidos.</p>
+        </div>
+        <div class="beer-card" tabindex="0">
+          <span class="icon" aria-hidden="true">✨</span>
+          <h4>Temporada</h4>
+          <p>Edición limitada. Pregunta por la variedad del mes.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENÚ DESTACADO -->
+<section id="menu" aria-labelledby="menu-title">
+  <div class="container">
+    <div class="menu-header reveal">
+      <p class="section-tag">Lo que nos define</p>
+      <h2 class="section-title" id="menu-title">Menú Destacado</h2>
+      <div class="divider" aria-hidden="true"></div>
+    </div>
+    <div class="menu-grid reveal">
+      <div class="menu-item" tabindex="0">
+        <div class="icon-ph" aria-hidden="true">foto<br>plato</div>
+        <h4>Plato Típico Regional</h4>
+        <p>Sabores de la Selva Central con toque de hogar</p>
+      </div>
+      <div class="menu-item" tabindex="0">
+        <div class="icon-ph" aria-hidden="true">foto<br>plato</div>
+        <h4>Parrilla Especial</h4>
+        <p>Carnes seleccionadas a la brasa con guarnición</p>
+      </div>
+      <div class="menu-item" tabindex="0">
+        <div class="icon-ph" aria-hidden="true">foto<br>plato</div>
+        <h4>Trucha Oxapampina</h4>
+        <p>Del río a tu mesa, al limón o a la plancha</p>
+      </div>
+      <div class="menu-item" tabindex="0">
+        <div class="icon-ph" aria-hidden="true">foto<br>plato</div>
+        <h4>Picadas &amp; Tablas</h4>
+        <p>Para compartir con buena cerveza artesanal</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISÍTANOS -->
+<section id="visita" aria-labelledby="visita-title">
+  <div class="container">
+    <div class="visita-grid">
+      <div class="reveal">
+        <p class="section-tag">Encuéntranos</p>
+        <h2 class="section-title" id="visita-title">Visítanos en<br>Oxapampa</h2>
+        <div class="divider" aria-hidden="true"></div>
+        <div class="info-block">
+          <h3>Dirección</h3>
+          <p>Av. San Martín 622<br>Oxapampa, Pasco — Perú<br>A unos minutos de la Plaza de Armas</p>
+        </div>
+        <div class="info-block">
+          <h3>Horarios</h3>
+          <p>Lunes a Domingo<br>12:00 pm — 10:00 pm</p>
+        </div>
+        <div class="info-block">
+          <h3>Reservas &amp; Consultas</h3>
+          <p>Contáctanos vía WhatsApp<br>o encuéntranos en redes sociales</p>
+        </div>
+        <a href="https://maps.google.com/?q=Av.+San+Martín+622+Oxapampa+Perú" target="_blank" rel="noopener noreferrer" class="btn-primary" style="display:inline-block; margin-top:0.5rem;">
+          Abrir en Google Maps
+        </a>
+      </div>
+      <div class="reveal">
+        <a class="map-box" href="https://maps.google.com/?q=Av.+San+Martín+622+Oxapampa+Perú" target="_blank" rel="noopener noreferrer" aria-label="Ver ubicación en Google Maps — Av. San Martín 622, Oxapampa">
+          <div style="width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;padding:2rem;">
+            <svg width="48" height="60" viewBox="0 0 48 60" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M24 0C10.75 0 0 10.75 0 24C0 42 24 60 24 60C24 60 48 42 48 24C48 10.75 37.25 0 24 0Z" fill="#c9862a"></path>
+              <circle cx="24" cy="24" r="10" fill="#faf7f2"></circle>
+            </svg>
+            <span>Av. San Martín 622</span>
+            <small>Oxapampa, Pasco · Perú</small>
+            <span style="font-size:0.65rem;opacity:0.55;">Toca para abrir Google Maps</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <img src="uploads/441515090_122106422594301957_4966885540494813201_n.jpg" alt="Orbezo's Restobar">
+  <div class="social-row">
+    <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook de Orbezo's Restobar">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+      Facebook
+    </a>
+    <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Orbezo's Restobar">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke-width="2" stroke-linecap="round"/></svg>
+      Instagram
+    </a>
+    <a href="https://wa.me/51000000000" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp de Orbezo's Restobar">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      WhatsApp
+    </a>
+  </div>
+  <div class="footer-divider" aria-hidden="true"></div>
+  <p>Av. San Martín 622, Oxapampa, Pasco — Perú</p>
+  <p style="margin-top:0.5rem;">© 2025 Orbezo's Restobar · Tradición, sabor y familia</p>
+</footer>
+
+<!-- WHATSAPP FLOTANTE -->
+<a class="wa-float" href="https://wa.me/51000000000" target="_blank" rel="noopener noreferrer" aria-label="Contáctanos por WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+</a>
+
+<!-- SCROLL TO TOP -->
+<button class="scroll-top" id="scroll-top-btn" aria-label="Volver al inicio">
+  <svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<script>
+  // ── SCROLL REVEAL ──────────────────────────────────────
+  const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const siblings = e.target.parentElement?.querySelectorAll('.reveal');
+        if (siblings) {
+          [...siblings].forEach((el, i) => {
+            el.style.transitionDelay = i * 0.1 + 's';
+          });
+        }
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+  // ── MOBILE MENU ────────────────────────────────────────
+  const burgerBtn = document.getElementById('burger-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  burgerBtn.addEventListener('click', () => {
+    const open = burgerBtn.getAttribute('aria-expanded') === 'true';
+    burgerBtn.setAttribute('aria-expanded', String(!open));
+    mobileMenu.classList.toggle('open', !open);
+  });
+  mobileMenu.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      burgerBtn.setAttribute('aria-expanded', 'false');
+      mobileMenu.classList.remove('open');
+    });
+  });
+
+  // ── NAV ACTIVE + SCROLL EFFECTS ────────────────────────
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  const nav = document.getElementById('main-nav');
+  const scrollTopBtn = document.getElementById('scroll-top-btn');
+
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+
+    // nav shadow on scroll
+    nav.classList.toggle('scrolled', y > 40);
+
+    // active nav link
+    let cur = '';
+    sections.forEach(s => {
+      if (y >= s.offsetTop - 100) cur = s.id;
+    });
+    navLinks.forEach(a => {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + cur);
+    });
+
+    // scroll-to-top visibility
+    scrollTopBtn.classList.toggle('visible', y > 600);
+  }, { passive: true });
+
+  scrollTopBtn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+</script>
+
+</body>
+</html>
